@@ -1,0 +1,1117 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CAT Olimpiade IPS SMP — KOSIMA 2026 (35 Soal)</title>
+    <style>
+        :root {
+            --primary: #b45309;
+            --primary-light: #d97706;
+            --bg: #fffbeb;
+            --card: #ffffff;
+            --text: #1e293b;
+            --border: #fde68a;
+            --success: #16a34a;
+            --warning: #eab308;
+            --danger: #dc2626;
+        }
+        * { box-sizing: border-box; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; }
+        body { margin: 0; background-color: var(--bg); color: var(--text); }
+        header {
+            background: linear-gradient(135deg, #92400e, #d97706);
+            color: white;
+            padding: 15px 25px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 2px 8px rgba(146, 64, 14, 0.25);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+        header h1 { margin: 0; font-size: 1.1rem; }
+        .header-right { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+        .violation-badge {
+            background: rgba(15, 23, 42, 0.85);
+            color: #fef08a;
+            padding: 8px 14px;
+            border-radius: 6px;
+            font-weight: bold;
+            font-size: 0.9rem;
+            border: 1px solid rgba(254, 240, 138, 0.45);
+        }
+        .timer-box {
+            background: rgba(255,255,255,0.2);
+            padding: 8px 16px;
+            border-radius: 6px;
+            font-weight: bold;
+            font-size: 1.1rem;
+        }
+
+        /* Form Identitas Awal */
+        .login-wrapper {
+            max-width: 520px;
+            margin: 36px auto;
+            padding: 0 15px;
+        }
+        .login-card {
+            background: var(--card);
+            border-radius: 12px;
+            padding: 28px;
+            box-shadow: 0 6px 20px rgba(180, 83, 9, 0.1);
+            border-top: 5px solid var(--primary);
+        }
+        .login-card h2 { margin: 0 0 6px 0; color: var(--primary); font-size: 1.35rem; }
+        .login-sub { margin: 0 0 20px 0; color: #475569; font-size: 0.92rem; line-height: 1.5; }
+        .form-group { margin-bottom: 16px; }
+        .form-group label {
+            display: block;
+            font-weight: 600;
+            margin-bottom: 6px;
+            font-size: 0.92rem;
+            color: #1e293b;
+        }
+        .form-group input, .form-group select {
+            width: 100%;
+            padding: 11px 14px;
+            border: 2px solid #e2e8f0;
+            border-radius: 8px;
+            font-size: 0.98rem;
+            background: #fff;
+            color: var(--text);
+        }
+        .form-group input:focus, .form-group select:focus {
+            outline: none;
+            border-color: var(--primary-light);
+        }
+        .rules-box {
+            background: #fffbeb;
+            border: 1px solid #fde68a;
+            border-radius: 8px;
+            padding: 14px 16px;
+            margin-bottom: 20px;
+            font-size: 0.86rem;
+            color: #334155;
+        }
+        .rules-box ul { margin: 6px 0 0 0; padding-left: 18px; line-height: 1.55; }
+        .btn-start {
+            background: var(--primary);
+            color: white;
+            width: 100%;
+            padding: 13px;
+            font-size: 1rem;
+            border-radius: 8px;
+            transition: background 0.2s;
+        }
+        .btn-start:hover { background: var(--primary-light); }
+        .error-text {
+            color: var(--danger);
+            font-size: 0.88rem;
+            font-weight: 600;
+            margin-bottom: 12px;
+            display: none;
+        }
+
+        /* Area Ujian */
+        .exam-wrapper { display: none; }
+        .participant-bar {
+            max-width: 1200px;
+            margin: 16px auto 0 auto;
+            padding: 0 15px;
+        }
+        .participant-card {
+            background: white;
+            border-radius: 10px;
+            padding: 12px 20px;
+            box-shadow: 0 2px 6px rgba(180, 83, 9, 0.06);
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px 24px;
+            align-items: center;
+            justify-content: space-between;
+            font-size: 0.92rem;
+            border-left: 4px solid var(--primary-light);
+        }
+        .participant-info { display: flex; flex-wrap: wrap; gap: 10px 22px; }
+        .btn-change-id {
+            background: #fef3c7;
+            color: #78350f;
+            padding: 6px 12px;
+            font-size: 0.82rem;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 16px auto 24px auto;
+            padding: 0 15px;
+            display: grid;
+            grid-template-columns: 1fr 320px;
+            gap: 20px;
+        }
+        @media (max-width: 850px) { .container { grid-template-columns: 1fr; } }
+        .card {
+            background: var(--card);
+            border-radius: 10px;
+            padding: 25px;
+            box-shadow: 0 2px 8px rgba(180, 83, 9, 0.07);
+        }
+        .q-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 2px solid var(--bg);
+            padding-bottom: 12px;
+            margin-bottom: 20px;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+        .q-badge {
+            background: var(--primary);
+            color: white;
+            padding: 5px 12px;
+            border-radius: 20px;
+            font-weight: bold;
+            font-size: 0.9rem;
+        }
+        .q-topic {
+            font-size: 0.85rem;
+            color: #78350f;
+            background: #fef3c7;
+            padding: 4px 10px;
+            border-radius: 5px;
+            font-weight: 600;
+        }
+        .q-text { font-size: 1.08rem; line-height: 1.65; margin-bottom: 22px; }
+        .options { display: flex; flex-direction: column; gap: 12px; }
+        .option-item {
+            display: flex;
+            align-items: center;
+            padding: 12px 16px;
+            border: 2px solid #e2e8f0;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+        .option-item:hover { background-color: #fffbeb; border-color: var(--primary-light); }
+        .option-item.selected { background-color: #fef3c7; border-color: var(--primary); font-weight: 600; }
+        .option-item.correct-ans { background-color: #dcfce7; border-color: var(--success); }
+        .option-item.wrong-ans { background-color: #fee2e2; border-color: var(--danger); }
+        .opt-letter {
+            width: 30px; height: 30px;
+            border-radius: 50%;
+            background: #f1f5f9;
+            display: flex; align-items: center; justify-content: center;
+            font-weight: bold;
+            margin-right: 14px;
+            flex-shrink: 0;
+        }
+        .option-item.selected .opt-letter { background: var(--primary); color: white; }
+        .controls {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 25px;
+            padding-top: 15px;
+            border-top: 2px solid var(--bg);
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+        button {
+            padding: 10px 18px;
+            border: none;
+            border-radius: 6px;
+            font-weight: 600;
+            cursor: pointer;
+            font-size: 0.95rem;
+        }
+        button:disabled { opacity: 0.4; cursor: not-allowed; }
+        .btn-prev { background: #64748b; color: white; }
+        .btn-ragu { background: var(--warning); color: #1e293b; }
+        .btn-next { background: var(--primary); color: white; }
+        .btn-submit { background: var(--success); color: white; width: 100%; margin-top: 15px; padding: 12px; font-size: 1rem; }
+        .nav-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 8px; margin-top: 15px; }
+        .nav-btn {
+            padding: 10px 0;
+            text-align: center;
+            border: 1px solid #cbd5e1;
+            background: white;
+            border-radius: 6px;
+            font-weight: bold;
+            cursor: pointer;
+            color: var(--text);
+        }
+        .nav-btn.active { border: 2px solid var(--primary); transform: scale(1.05); }
+        .nav-btn.answered { background: var(--success); color: white; border-color: var(--success); }
+        .nav-btn.ragu { background: var(--warning); color: #1e293b; border-color: var(--warning); }
+        .nav-btn.review-wrong { background: var(--danger); color: white; border-color: var(--danger); }
+        .legend { display: flex; gap: 12px; font-size: 0.8rem; margin-top: 15px; flex-wrap: wrap; }
+        .legend span { display: flex; align-items: center; gap: 5px; }
+        .box-ind { width: 14px; height: 14px; border-radius: 3px; display: inline-block; }
+        .explanation {
+            margin-top: 20px;
+            padding: 15px;
+            background: #fffbeb;
+            border-left: 4px solid var(--primary);
+            border-radius: 4px;
+            display: none;
+        }
+        .result-banner {
+            display: none;
+            background: linear-gradient(135deg, #92400e, #d97706);
+            color: white;
+            padding: 25px;
+            border-radius: 10px;
+            margin-bottom: 20px;
+            text-align: center;
+        }
+        .result-banner.forced {
+            background: linear-gradient(135deg, #991b1b, #dc2626);
+        }
+        .result-identity {
+            background: rgba(255, 255, 255, 0.16);
+            border-radius: 8px;
+            padding: 10px 14px;
+            margin: 10px auto 14px auto;
+            max-width: 640px;
+            font-size: 0.92rem;
+            line-height: 1.5;
+        }
+        .score-big { font-size: 2.2rem; font-weight: bold; margin: 8px 0; }
+        sup, sub { font-size: 0.75em; }
+
+        /* Modal Peringatan */
+        .modal-backdrop {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background: rgba(15, 23, 42, 0.72);
+            z-index: 999;
+            align-items: center;
+            justify-content: center;
+            padding: 15px;
+        }
+        .modal-backdrop.show { display: flex; }
+        .modal-box {
+            background: white;
+            max-width: 460px;
+            width: 100%;
+            border-radius: 12px;
+            padding: 24px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.3);
+            border-top: 6px solid var(--danger);
+            text-align: center;
+        }
+        .modal-title { margin: 0 0 10px 0; color: var(--danger); font-size: 1.25rem; }
+        .modal-body { margin: 0 0 20px 0; line-height: 1.6; color: #334155; }
+        .btn-modal-ok { background: var(--primary); color: white; width: 100%; padding: 12px; }
+    </style>
+</head>
+<body>
+
+<header>
+    <h1>CAT OLIMPIADE IPS SMP — KOSIMA 2026 (35 Soal Seimbang)</h1>
+    <div class="header-right" id="examHeaderControls" style="display: none;">
+        <div class="violation-badge" id="violationBadge">Pelanggaran: 0 / 3 Peringatan</div>
+        <div class="timer-box" id="timer">01:30:00</div>
+    </div>
+</header>
+
+<!-- Form Identitas Awal -->
+<div class="login-wrapper" id="loginWrapper">
+    <div class="login-card">
+        <h2>Identitas Peserta Ujian</h2>
+        <p class="login-sub">Lengkapi data peserta sebelum memulai simulasi CAT Olimpiade IPS SMP — KOSIMA 2026 (35 soal seimbang: 12 soal Kelas VII, 12 soal Kelas VIII, 11 soal Kelas IX).</p>
+
+        <div class="form-group">
+            <label for="inputNama">Nama Lengkap</label>
+            <input type="text" id="inputNama" placeholder="Contoh: Raka Pratama" autocomplete="name">
+        </div>
+
+        <div class="form-group">
+            <label for="inputKelas">Kelas</label>
+            <select id="inputKelas">
+                <option value="">-- Pilih Kelas --</option>
+                <option value="VII A">VII A</option>
+                <option value="VII B">VII B</option>
+                <option value="VII (Umum)">VII (Umum)</option>
+                <option value="VIII A">VIII A</option>
+                <option value="VIII B">VIII B</option>
+                <option value="VIII (Umum)">VIII (Umum)</option>
+                <option value="IX A">IX A</option>
+                <option value="IX B">IX B</option>
+                <option value="IX (Umum)">IX (Umum)</option>
+            </select>
+        </div>
+
+        <div class="form-group">
+            <label for="inputNoPeserta">Nomor Peserta</label>
+            <input type="text" id="inputNoPeserta" placeholder="Contoh: KOSIMA-2026-IPS-001">
+        </div>
+
+        <div class="rules-box">
+            <strong>Ketentuan Ujian &amp; Skor:</strong>
+            <ul>
+                <li>Skor: <strong>Benar +4</strong>, <strong>Salah 0</strong>, <strong>Tidak Menjawab 0</strong> (maksimal 140).</li>
+                <li>Dilarang membuka tab lain, menutup tab, atau meminimalkan jendela ujian.</li>
+                <li>Batas <strong>3 kali peringatan</strong>; pada <strong>pelanggaran ke-4</strong> ujian langsung ditutup dan diselesaikan otomatis.</li>
+            </ul>
+        </div>
+
+        <div class="error-text" id="loginError">Mohon lengkapi Nama, Kelas, dan Nomor Peserta terlebih dahulu.</div>
+        <button type="button" class="btn-start" id="btnStartExam">Mulai Ujian</button>
+    </div>
+</div>
+
+<!-- Halaman Ujian -->
+<div class="exam-wrapper" id="examWrapper">
+    <div class="participant-bar">
+        <div class="participant-card">
+            <div class="participant-info">
+                <span><strong>Nama:</strong> <span id="dispNama">-</span></span>
+                <span><strong>Kelas:</strong> <span id="dispKelas">-</span></span>
+                <span><strong>No. Peserta:</strong> <span id="dispNoPeserta">-</span></span>
+            </div>
+            <button type="button" class="btn-change-id" id="btnChangeIdentity">Ganti Identitas</button>
+        </div>
+    </div>
+
+    <div class="container">
+        <div>
+            <div class="result-banner" id="resultBanner">
+                <h2 id="resultTitle">Hasil Simulasi KOSIMA 2026</h2>
+                <div class="result-identity" id="resultIdentity"></div>
+                <div class="score-big" id="scoreDisplay">0 / 140</div>
+                <p id="statDisplay"></p>
+                <p style="font-size: 0.9rem; opacity: 0.92;">Klik nomor soal di samping untuk melihat pembahasan lengkap setiap soal.</p>
+            </div>
+
+            <div class="card">
+                <div class="q-header">
+                    <span class="q-badge" id="qNumber">Soal No. 1</span>
+                    <span class="q-topic" id="qTopic">Memuat Topik...</span>
+                </div>
+                <div class="q-text" id="qText">Memuat soal...</div>
+                <div class="options" id="optionsContainer"></div>
+                
+                <div class="explanation" id="explanationBox">
+                    <strong>Pembahasan:</strong>
+                    <p id="explanationText" style="margin: 8px 0 0 0; line-height: 1.5;"></p>
+                </div>
+
+                <div class="controls">
+                    <button type="button" class="btn-prev" id="btnPrev">&laquo; Sebelumnya</button>
+                    <button type="button" class="btn-ragu" id="btnRagu">Ragu-Ragu</button>
+                    <button type="button" class="btn-next" id="btnNext">Selanjutnya &raquo;</button>
+                </div>
+            </div>
+        </div>
+
+        <div class="card" style="height: fit-content;">
+            <h3 style="margin-top: 0; font-size: 1.05rem;">Navigasi Soal (35 Butir)</h3>
+            <p style="margin: 6px 0 0 0; font-size: 0.82rem; color: #475569;">
+                Skor: <strong>Benar +4</strong> | <strong>Salah 0</strong> | <strong>Kosong 0</strong>
+            </p>
+            <div class="nav-grid" id="navGrid"></div>
+            <div class="legend">
+                <span><i class="box-ind" style="background: var(--success);"></i> Dijawab</span>
+                <span><i class="box-ind" style="background: var(--warning);"></i> Ragu</span>
+                <span><i class="box-ind" style="background: white; border: 1px solid #cbd5e1;"></i> Kosong</span>
+            </div>
+            <button type="button" class="btn-submit" id="btnSubmit">Selesai &amp; Kumpulkan</button>
+        </div>
+    </div>
+</div>
+
+<!-- Modal Peringatan Pelanggaran -->
+<div class="modal-backdrop" id="violationModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal-box">
+        <h3 class="modal-title" id="modalTitle">Peringatan Pelanggaran!</h3>
+        <p class="modal-body" id="modalMessage"></p>
+        <button type="button" class="btn-modal-ok" id="btnCloseModal">Saya Mengerti, Lanjutkan Ujian</button>
+    </div>
+</div>
+
+<script>
+document.addEventListener("DOMContentLoaded", function() {
+    const questions = [
+        // ==================== KELAS VII (12 SOAL) ====================
+        {
+            topic: "Kelas VII - Geografi (Peta & Skala)",
+            q: "Jarak dua kota pada peta berskala 1 : 250.000 adalah 8 cm. Jika peta tersebut diperkecil menjadi berskala 1 : 400.000, jarak kedua kota pada peta yang baru adalah ....",
+            opts: ["4 cm", "5 cm", "6 cm", "12,8 cm"],
+            ans: 1,
+            exp: "Jarak sebenarnya = 8 cm &times; 250.000 = 2.000.000 cm (20 km). Pada skala 1 : 400.000, jarak di peta = 2.000.000 / 400.000 = 5 cm."
+        },
+        {
+            topic: "Kelas VII - Geografi (Letak & Iklim Indonesia)",
+            q: "Letak astronomis Indonesia berada pada 6&deg;LU&ndash;11&deg;LS dan 95&deg;BT&ndash;141&deg;BT. Konsekuensi langsung dari letak lintang tersebut bagi Indonesia adalah ....",
+            opts: [
+                "Memiliki empat musim (semi, panas, gugur, dingin) secara teratur",
+                "Beriklim tropis dengan penyinaran matahari sepanjang tahun dan perbedaan lama siang-malam yang relatif kecil",
+                "Memiliki dua zona waktu yaitu WIB dan WITA saja",
+                "Seluruh wilayahnya memiliki curah hujan di bawah 500 mm/tahun"
+            ],
+            ans: 1,
+            exp: "Letak lintang 6&deg;LU&ndash;11&deg;LS menempatkan Indonesia di kawasan tropis khatulistiwa sehingga memperoleh penyinaran matahari sepanjang tahun, suhu udara hangat, dan durasi siang-malam yang hampir sama."
+        },
+        {
+            topic: "Kelas VII - Geografi (Potensi Sumber Daya Alam)",
+            q: "Hutan mangrove di kawasan pesisir Indonesia memberikan fungsi ekologis sekaligus ekonomis. Fungsi ekologis utama hutan mangrove adalah ....",
+            opts: [
+                "Menjadi jalur pelayaran kapal niaga samudra",
+                "Menahan abrasi pantai, meredam gelombang, dan menjadi tempat pemijahan serta asuhan biota laut",
+                "Menghasilkan kayu jati berkualitas tinggi untuk ekspor mebel",
+                "Meningkatkan kadar garam air laut di sekitar muara"
+            ],
+            ans: 1,
+            exp: "Sistem perakaran mangrove yang rapat mencengkeram sedimen pantai untuk mencegah abrasi, meredam energi gelombang, serta menyediakan habitat perlindungan dan berkembang biak bagi ikan, udang, dan kepiting."
+        },
+        {
+            topic: "Kelas VII - Geografi (Dinamika Kependudukan)",
+            q: "Suatu wilayah memiliki piramida penduduk ekspansif (berbentuk kerucut/piramida lebar di bagian bawah). Karakteristik utama wilayah tersebut adalah ....",
+            opts: [
+                "Angka kelahiran tinggi dan pertumbuhan penduduk tergolong cepat sehingga proporsi usia muda sangat besar",
+                "Angka kelahiran sangat rendah dan angka harapan hidup sangat tinggi",
+                "Penduduk usia lanjut mendominasi lebih dari 50% total populasi",
+                "Pertumbuhan penduduk cenderung nol atau menurun"
+            ],
+            ans: 0,
+            exp: "Piramida penduduk ekspansif menandakan tingkat kelahiran (natalitas) yang relatif tinggi dan umur harapan hidup yang belum terlalu tinggi, sehingga kelompok usia muda/anak mendominasi struktur umur."
+        },
+        {
+            topic: "Kelas VII - Sosiologi (Interaksi Sosial)",
+            q: "Ketika seorang siswa melihat teman sebangkunya berprestasi dan rajin belajar, lalu ia termotivasi meniru kebiasaan belajar teratur tersebut agar meraih hasil baik, faktor pendorong interaksi sosial yang dominan adalah ....",
+            opts: ["Imitasi", "Sugesti", "Simpati", "Kontravensi"],
+            ans: 0,
+            exp: "Imitasi adalah proses meniru sikap, perilaku, atau kebiasaan orang lain. Berbeda dari simpati (merasakan keadaan emosional orang lain) atau sugesti (penerimaan pandangan/pengaruh tanpa kritik rasional)."
+        },
+        {
+            topic: "Kelas VII - Sosiologi (Lembaga Sosial)",
+            q: "Lembaga keluarga memiliki fungsi sosialisasi primer bagi anak. Makna utama fungsi sosialisasi primer dalam keluarga adalah ....",
+            opts: [
+                "Menetapkan sanksi pidana bagi pelanggar hukum negara",
+                "Menanamkan nilai, norma, bahasa, dan peran sosial dasar sejak dini sebagai bekal berinteraksi di masyarakat",
+                "Mengatur kebijakan moneter dan peredaran uang kartal",
+                "Menyelenggarakan pendidikan formal berijazah nasional"
+            ],
+            ans: 1,
+            exp: "Keluarga adalah agen sosialisasi pertama yang membentuk kepribadian awal, memperkenalkan norma sopan santun, nilai agama/budaya, dan peran sosial dasar sebelum anak berinteraksi lebih luas di sekolah dan masyarakat."
+        },
+        {
+            topic: "Kelas VII - Ekonomi (Kelangkaan & Pilihan)",
+            q: "Kelangkaan (<i>scarcity</i>) terjadi karena kebutuhan manusia yang cenderung tidak terbatas sementara alat pemuas kebutuhan terbatas. Jika seorang siswa memilih membeli buku referensi olimpiade seharga Rp120.000,00 daripada tiket konser seharga sama, konsep biaya peluang (<i>opportunity cost</i>) dari pilihan tersebut adalah ....",
+            opts: [
+                "Rp240.000,00 karena menjumlahkan kedua harga barang",
+                "Manfaat atau kesenangan menonton konser yang dikorbankan karena memilih buku",
+                "Harga buku referensi setelah dipotong pajak daerah",
+                "Tidak ada biaya peluang karena uangnya habis dibelanjakan"
+            ],
+            ans: 1,
+            exp: "Biaya peluang adalah nilai terbaik yang dikorbankan (<i>the next best alternative forgone</i>) akibat memilih satu alternatif di antara beberapa pilihan yang saling meniadakan."
+        },
+        {
+            topic: "Kelas VII - Ekonomi (Kegiatan Ekonomi)",
+            q: "Sebuah usaha konveksi di Bandung memproduksi seragam sekolah, lalu mendistribusikannya melalui koperasi sekolah dan toko perlengkapan agar sampai ke siswa. Pelaku ekonomi yang menjalankan fungsi menyalurkan barang dari produsen ke konsumen disebut ....",
+            opts: ["Produsen", "Distributor", "Konsumen", "Regulator"],
+            ans: 1,
+            exp: "Distributor berperan menghubungkan produsen dengan konsumen melalui penyimpanan, pengangkutan, dan penjualan/penyaluran barang atau jasa agar tepat waktu dan tepat sasaran."
+        },
+        {
+            topic: "Kelas VII - Ekonomi (Permintaan & Penawaran)",
+            q: "Jika harga cabai merah naik tajam menjelang hari besar keagamaan sementara pendapatan konsumen tetap, dampak yang umumnya terjadi pada jumlah permintaan cabai merah (dengan asumsi <i>ceteris paribus</i>) adalah ....",
+            opts: [
+                "Jumlah yang diminta cenderung menurun sesuai hukum permintaan",
+                "Jumlah yang diminta selalu meningkat tanpa batas",
+                "Kurva permintaan bergeser ke kanan atas",
+                "Harga keseimbangan turun menjadi nol"
+            ],
+            ans: 0,
+            exp: "Hukum permintaan menyatakan bahwa apabila harga suatu barang naik dan faktor lain dianggap tetap (<i>ceteris paribus</i>), jumlah barang yang diminta cenderung turun (bergerak sepanjang kurva permintaan)."
+        },
+        {
+            topic: "Kelas VII - Sejarah (Masa Praaksara)",
+            q: "Perbedaan mendasar antara masa berburu dan mengumpulkan makanan tingkat lanjut dengan masa bercocok tanam pada kehidupan praaksara di Nusantara adalah ....",
+            opts: [
+                "Sudah mengenal tulisan abjad Pallawa dan kalender Saka",
+                "Mulai hidup menetap (sedenter), mengolah tanah/pertanian, dan menjinakkan hewan ternak",
+                "Menggunakan mesin uap untuk mengolah hasil tambang",
+                "Membentuk sistem pemerintahan kerajaan maritim berdaulat"
+            ],
+            ans: 1,
+            exp: "Masa bercocok tanam (Neolitikum) ditandai peralihan dari pola nomaden/semi-nomaden menuju kehidupan menetap, pembukaan lahan pertanian/perladangan, peternakan, serta pembuatan gerabah dan beliung persegi."
+        },
+        {
+            topic: "Kelas VII - Sejarah (Hindu-Buddha di Indonesia)",
+            q: "Kerajaan Sriwijaya berkembang menjadi pusat perdagangan dan penyebaran agama Buddha di Asia Tenggara terutama karena ....",
+            opts: [
+                "Letaknya yang strategis di dekat Selat Malaka sehingga menguasai jalur pelayaran antara India dan Tiongkok",
+                "Terletak di pedalaman pegunungan kapur yang terisolasi dari laut",
+                "Menjadi satu-satunya penghasil rempah cengkih di Kepulauan Maluku",
+                "Menerapkan sistem ekonomi tertutup tanpa hubungan luar negeri"
+            ],
+            ans: 0,
+            exp: "Posisi Sriwijaya di pesisir timur Sumatra dekat Selat Malaka membuatnya strategis mengawasi pelayaran niaga regional dan internasional, menarik kapal dagang serta peziarah/pelajar Buddha."
+        },
+        {
+            topic: "Kelas VII - Sejarah (Perkembangan Islam di Indonesia)",
+            q: "Salah satu faktor penting yang mempercepat penyebaran agama Islam di Nusantara melalui jalur perdagangan dan budaya adalah ....",
+            opts: [
+                "Penerapan pajak khusus yang memberatkan pemeluk agama lokal",
+                "Penyampaian ajaran secara damai dan akomodatif terhadap tradisi lokal (seperti wayang dan tembang) tanpa memaksakan kekerasan",
+                "Penutupan seluruh pelabuhan dagang bagi pedagang asing",
+                "Penghapusan seluruh aktivitas ekonomi masyarakat pesisir"
+            ],
+            ans: 1,
+            exp: "Penyebaran Islam oleh para pedagang dan Wali Songo berlangsung damai serta mengadaptasi seni/budaya lokal secara bertahap sehingga mudah diterima berbagai lapisan masyarakat."
+        },
+
+        // ==================== KELAS VIII (12 SOAL) ====================
+        {
+            topic: "Kelas VIII - Geografi (ASEAN)",
+            q: "Negara anggota ASEAN yang wilayah daratannya berada sepenuhnya di kawasan daratan Asia Tenggara (Indochina) dan tidak memiliki garis pantai (<i>landlocked country</i>) adalah ....",
+            opts: ["Thailand", "Laos", "Kamboja", "Myanmar"],
+            ans: 1,
+            exp: "Laos merupakan satu-satunya negara di Asia Tenggara (dan anggota ASEAN) yang terkurung daratan (<i>landlocked</i>) dan berbatasan darat dengan Tiongkok, Myanmar, Thailand, Kamboja, dan Vietnam."
+        },
+        {
+            topic: "Kelas VIII - Geografi (Mobilitas Penduduk & Urbanisasi)",
+            q: "Perpindahan penduduk dari desa ke kota (urbanisasi) yang dipicu oleh ketersediaan lapangan kerja yang lebih beragam dan fasilitas pendidikan/kesehatan di kota tergolong ....",
+            opts: [
+                "Faktor pendorong (<i>push factors</i>) dari daerah asal",
+                "Faktor penarik (<i>pull factors</i>) dari daerah tujuan",
+                "Migrasi sirkuler musiman antarbenua",
+                "Transmigrasi lokal akibat bencana alam"
+            ],
+            ans: 1,
+            exp: "Daya tarik kota seperti peluang kerja lebih luas, upah relatif lebih tinggi, serta akses layanan pendidikan dan kesehatan yang lebih lengkap merupakan faktor penarik (<i>pull factors</i>) urbanisasi."
+        },
+        {
+            topic: "Kelas VIII - Sosiologi (Mobilitas Sosial)",
+            q: "Seorang guru honorer di daerah terpencil yang mengikuti seleksi ASN dan lulus menjadi guru tetap, lalu diangkat menjadi kepala sekolah mengalami mobilitas sosial ....",
+            opts: [
+                "Vertikal naik (<i>social climbing</i>)",
+                "Vertikal turun (<i>social sinking</i>)",
+                "Horizontal antargenerasi",
+                "Geografis permanen"
+            ],
+            ans: 0,
+            exp: "Mobilitas sosial vertikal naik (<i>social climbing</i>) terjadi ketika individu atau kelompok berpindah ke status sosial ekonomi atau jabatan yang lebih tinggi dari sebelumnya."
+        },
+        {
+            topic: "Kelas VIII - Sosiologi (Pluralitas & Konflik Sosial)",
+            q: "Dalam masyarakat majemuk, sikap menganggap budaya sendiri paling unggul dan menilai budaya kelompok lain dengan standar budayanya sendiri disebut ....",
+            opts: ["Asimilasi", "Etnosentrisme", "Akulturasi", "Toleransi"],
+            ans: 1,
+            exp: "Etnosentrisme adalah kecenderungan memandang kebudayaan sendiri sebagai tolok ukur terbaik dan merendahkan atau menilai negatif kebudayaan lain, yang dapat memicu prasangka dan konflik bila tidak dikelola."
+        },
+        {
+            topic: "Kelas VIII - Ekonomi (Pelaku & Peran Ekonomi)",
+            q: "Dalam kegiatan ekonomi, Rumah Tangga Konsumen (RTK) menyediakan faktor produksi kepada Rumah Tangga Produsen (RTP). Imbalan yang diterima RTK atas penyerahan faktor produksi modal dan kewirausahaan berturut-turut adalah ....",
+            opts: [
+                "Sewa dan upah",
+                "Bunga dan laba (keuntungan)",
+                "Upah dan sewa",
+                "Pajak dan subsidi"
+            ],
+            ans: 1,
+            exp: "Balas jasa faktor produksi: tanah/sumber daya alam memperoleh sewa (<i>rent</i>), tenaga kerja memperoleh upah (<i>wage</i>), modal memperoleh bunga (<i>interest</i>), dan kewirausahaan memperoleh laba (<i>profit</i>)."
+        },
+        {
+            topic: "Kelas VIII - Ekonomi (Perdagangan Antardaerah & Internasional)",
+            q: "Kebijakan pemerintah mengenakan tarif bea masuk tinggi terhadap produk impor sejenis dengan produk dalam negeri umumnya bertujuan untuk ....",
+            opts: [
+                "Melindungi industri dalam negeri dari persaingan harga impor yang lebih murah",
+                "Menghapus seluruh penerimaan negara dari sektor kepabeanan",
+                "Membuat harga barang impor jauh lebih murah daripada barang lokal",
+                "Menghentikan seluruh kegiatan ekspor komoditas unggulan"
+            ],
+            ans: 0,
+            exp: "Tarif impor menaikkan harga barang impor di pasar domestik sehingga melindungi produsen/industri dalam negeri dan menjaga daya saing produk lokal."
+        },
+        {
+            topic: "Kelas VIII - Ekonomi (Pengembangan Ekonomi Maritim & Agrikultur)",
+            q: "Upaya memperkuat ekonomi maritim dan agrikultur di Indonesia secara berkelanjutan perlu diiringi dengan hilirisasi dan perbaikan rantai pasok agar ....",
+            opts: [
+                "Hasil panen dan tangkapan laut cepat membusuk sebelum dipasarkan",
+                "Nilai tambah (<i>value added</i>) produk meningkat dan pendapatan petani/nelayan lebih stabil",
+                "Ketergantungan pada impor pangan pokok semakin meningkat",
+                "Lahan produktif beralih fungsi seluruhnya menjadi kawasan industri"
+            ],
+            ans: 1,
+            exp: "Pengolahan lanjutan (hilirisasi), penyimpanan dingin/gudang, dan distribusi yang efisien meningkatkan nilai tambah ekonomi serta menekan kerugian pascapanen bagi petani dan nelayan."
+        },
+        {
+            topic: "Kelas VIII - Sejarah (Kedatangan Bangsa Barat di Indonesia)",
+            q: "Faktor pendorong utama kedatangan bangsa-bangsa Eropa ke Nusantara pada abad ke-15 dan ke-16 yang sering diringkas sebagai <i>Gold, Gospel, Glory</i> adalah ....",
+            opts: [
+                "Mencari kekayaan/rempah-rempah, menyebarkan agama Nasrani, dan mencapai kejayaan/kekuasaan",
+                "Membantu kerajaan lokal membangun armada laut modern tanpa pamrih",
+                "Menghindari pelayaran samudra karena takut terhadap angin muson",
+                "Menjalin kerja sama ilmiah di bidang astronomi"
+            ],
+            ans: 0,
+            exp: "Motivasi kedatangan bangsa Eropa berkaitan erat dengan perburuan komoditas bernilai tinggi (terutama rempah-rempah / <i>gold</i>), misi keagamaan (<i>gospel</i>), serta ambisi kekuasaan dan prestise (<i>glory</i>)."
+        },
+        {
+            topic: "Kelas VIII - Sejarah (Perlawanan Rakyat & Tanam Paksa)",
+            q: "Sistem Tanam Paksa (<i>Cultuurstelsel</i>) yang diterapkan pemerintah kolonial Belanda di Jawa pada abad ke-19 menimbulkan penderitaan rakyat terutama karena ....",
+            opts: [
+                "Rakyat dibebaskan dari segala kewajiban pajak tanah maupun kerja rodi",
+                "Penyimpangan pelaksanaan di lapangan seperti kewajiban menyerahkan sebagian besar tanah/waktu kerja melebihi ketentuan serta gagal panen yang tetap ditanggung petani",
+                "Seluruh hasil panen padi dibeli pemerintah dengan harga pasar internasional",
+                "Hanya diterapkan pada perkebunan milik swasta asing tanpa melibatkan petani"
+            ],
+            ans: 1,
+            exp: "Meskipun aturan formal mencantumkan batas lahan (seperlima tanah) dan kompensasi, praktiknya sering membebani petani dengan porsi lebih besar, kerja tambahan, dan risiko gagal panen yang memicu krisis pangan."
+        },
+        {
+            topic: "Kelas VIII - Sejarah (Pergerakan Nasional Indonesia)",
+            q: "Perubahan corak perjuangan bangsa Indonesia memasuki masa Pergerakan Nasional (awal abad ke-20) dibandingkan perlawanan fisik sebelumnya ditandai oleh ....",
+            opts: [
+                "Bersifat kedaerahan, sporadis, dan bergantung pada satu tokoh karismatik",
+                "Bersifat nasional, terorganisasi melalui organisasi modern, dan menggunakan kesadaran identitas kebangsaan",
+                "Mengandalkan bantuan militer penuh dari negara kolonial lain",
+                "Menolak penggunaan media cetak maupun pendidikan modern"
+            ],
+            ans: 1,
+            exp: "Masa Pergerakan Nasional ditandai munculnya organisasi modern (seperti Budi Utomo, Sarekat Islam, Indische Partij, hingga Perhimpunan Indonesia), pers, dan gagasan kebangsaan Indonesia yang menyatukan berbagai daerah."
+        },
+        {
+            topic: "Kelas VIII - Sejarah (Sumpah Pemuda 1928)",
+            q: "Kongres Pemuda II pada 28 Oktober 1928 menghasilkan ikrar Sumpah Pemuda yang menjadi tonggak persatuan karena ....",
+            opts: [
+                "Menegaskan satu tumpah darah, satu bangsa, dan satu bahasa persatuan yaitu bahasa Indonesia",
+                "Membentuk negara federal pertama di bawah perwalian PBB",
+                "Menghapus seluruh bahasa daerah dalam kehidupan sehari-hari",
+                "Menetapkan ibu kota negara baru di luar Pulau Jawa"
+            ],
+            ans: 0,
+            exp: "Sumpah Pemuda menyatukan aspirasi pemuda dari berbagai latar belakang daerah dan organisasi untuk bertanah air satu, berbangsa satu, dan menjunjung bahasa persatuan, bahasa Indonesia."
+        },
+        {
+            topic: "Kelas VIII - Interaksi Sosial & Budaya",
+            q: "Proses perpaduan dua kebudayaan atau lebih yang melahirkan kebudayaan baru tanpa menghilangkan ciri-ciri asli unsur pembentuknya disebut ....",
+            opts: ["Akulturasi", "Akomodasi", "Isolasi", "Konflik destruktif"],
+            ans: 0,
+            exp: "Akulturasi adalah pencampuran unsur-unsur kebudayaan yang berbeda dan saling bertemu sehingga diterima dan diolah ke dalam kebudayaan sendiri tanpa menghilangkan kepribadian budaya asli (contohnya arsitektur masjid kuno bercorak tradisional)."
+        },
+
+        // ==================== KELAS IX (11 SOAL) ====================
+        {
+            topic: "Kelas IX - Geografi (Perubahan Ruang & Globalisasi)",
+            q: "Kemajuan teknologi informasi, transportasi, dan komunikasi mendorong globalisasi. Salah satu dampak positif globalisasi bagi masyarakat Indonesia adalah ....",
+            opts: [
+                "Mempercepat akses informasi, ilmu pengetahuan, dan peluang pertukaran budaya serta ekonomi lintas negara",
+                "Menghilangkan seluruh keragaman budaya lokal di daerah",
+                "Membuat seluruh produk lokal pasti kalah bersaing tanpa upaya inovasi",
+                "Membatasi komunikasi antarwilayah hanya pada jam tertentu"
+            ],
+            ans: 0,
+            exp: "Globalisasi mempercepat arus informasi, inovasi teknologi, pendidikan, dan perdagangan internasional, meskipun tetap perlu disikapi dengan penyaringan nilai dan penguatan daya saing lokal."
+        },
+        {
+            topic: "Kelas IX - Geografi (Pembangunan & Negara Maju/Berkembang)",
+            q: "Indikator yang umum digunakan untuk menilai kualitas pembangunan manusia suatu negara dalam Indeks Pembangunan Manusia (IPM) mencakup dimensi ....",
+            opts: [
+                "Umur panjang dan hidup sehat, pengetahuan (pendidikan), dan standar hidup layak",
+                "Luas wilayah daratan, jumlah pulau, dan ketinggian gunung tertinggi",
+                "Jumlah kendaraan pribadi per kapita dan panjang jalan tol saja",
+                "Cadangan devisa emas dan jumlah pangkalan militer"
+            ],
+            ans: 0,
+            exp: "Indeks Pembangunan Manusia (IPM) mengukur capaian pembangunan manusia melalui tiga dimensi utama: kesehatan (harapan hidup saat lahir), pendidikan (harapan lama sekolah & rata-rata lama sekolah), dan standar hidup layak (pengeluaran per kapita disesuaikan)."
+        },
+        {
+            topic: "Kelas IX - Sosiologi (Perubahan Sosial Budaya)",
+            q: "Faktor internal yang berasal dari dalam masyarakat itu sendiri dan dapat mendorong terjadinya perubahan sosial budaya adalah ....",
+            opts: [
+                "Pertambahan atau penurunan jumlah penduduk serta penemuan baru (<i>discovery</i>/<i>invention</i>)",
+                "Peperangan dengan negara tetangga",
+                "Bencana gempa bumi tektonik dan letusan gunung api",
+                "Pengaruh kebudayaan masyarakat asing melalui kontak dagang"
+            ],
+            ans: 0,
+            exp: "Faktor internal perubahan sosial meliputi dinamika jumlah penduduk, penemuan baru, konflik internal dalam masyarakat, dan pemberontakan/revolusi, sedangkan perang, bencana alam, dan pengaruh budaya luar tergolong faktor eksternal."
+        },
+        {
+            topic: "Kelas IX - Sosiologi (Globalisasi & Kearifan Lokal)",
+            q: "Sikap yang paling tepat untuk menjaga kearifan lokal di tengah arus globalisasi adalah ....",
+            opts: [
+                "Menutup diri sepenuhnya dari segala bentuk kemajuan teknologi luar negeri",
+                "Melestarikan nilai positif kearifan lokal sekaligus mengadaptasi teknologi dan inovasi modern secara selektif",
+                "Mengganti seluruh tradisi lokal dengan budaya populer asing",
+                "Melarang generasi muda mempelajari bahasa dan seni daerah"
+            ],
+            ans: 1,
+            exp: "Pelestarian kearifan lokal secara adaptif memungkinkan masyarakat menjaga identitas dan keberlanjutan lingkungan (seperti sistem irigasi tradisional atau hutan adat) sambil memanfaatkan kemajuan zaman secara bijak."
+        },
+        {
+            topic: "Kelas IX - Ekonomi (Uang & Lembaga Keuangan)",
+            q: "Fungsi asli uang adalah sebagai alat tukar (<i>medium of exchange</i>) dan satuan hitung (<i>unit of account</i>). Ketika seseorang menabung dana di bank untuk kebutuhan masa depan, fungsi uang yang menonjol adalah ....",
+            opts: [
+                "Alat penyimpan nilai (<i>store of value</i>)",
+                "Alat pembayaran transaksi tunai harian di pasar",
+                "Standar pembayaran utang masa lalu saja",
+                "Komoditas barter langsung tanpa nilai nominal"
+            ],
+            ans: 0,
+            exp: "Fungsi turunan uang sebagai alat penyimpan nilai (<i>store of value</i>) atau penimbun kekayaan memungkinkan daya beli disimpan dan dialihkan untuk digunakan di waktu yang akan datang."
+        },
+        {
+            topic: "Kelas IX - Ekonomi (Ketergantungan Antarruang & Ekonomi Kreatif)",
+            q: "Subsektor ekonomi kreatif seperti desain produk, kriya, kuliner khas, animasi, dan pengembangan aplikasi digital bertumpu terutama pada ....",
+            opts: [
+                "Kreativitas, keterampilan, dan kekayaan intelektual sumber daya manusia",
+                "Eksploitasi tambang batu bara secara besar-besaran tanpa pengolahan",
+                "Kepemilikan lahan perkebunan monokultur seluas ribuan hektare",
+                "Pembatasan akses internet bagi pelaku usaha"
+            ],
+            ans: 0,
+            exp: "Ekonomi kreatif mengutamakan gagasan, kreativitas, bakat, dan inovasi individu sebagai sumber daya utama untuk menciptakan nilai tambah ekonomi dan kekayaan intelektual."
+        },
+        {
+            topic: "Kelas IX - Sejarah (Proklamasi & Pembentukan Pemerintahan)",
+            q: "Makna penting Proklamasi Kemerdekaan Indonesia pada 17 Agustus 1945 bagi perjalanan bangsa Indonesia adalah ....",
+            opts: [
+                "Puncak perjuangan pergerakan kemerdekaan sekaligus titik awal lahirnya negara merdeka dan berdaulat untuk menata pemerintahan serta mempertahankan kemerdekaan",
+                "Akhir dari seluruh upaya diplomasi dan perjuangan mempertahankan wilayah",
+                "Pemberian kemerdekaan secara resmi oleh pemerintah pendudukan Jepang",
+                "Penetapan sistem pemerintahan monarki absolut di seluruh Nusantara"
+            ],
+            ans: 0,
+            exp: "Proklamasi 17 Agustus 1945 menyatakan kemerdekaan Indonesia atas usaha bangsa sendiri, menjadi dasar hukum lahirnya NKRI, dan menandai dimulainya babak baru penataan ketatanegaraan serta perjuangan mempertahankan kedaulatan."
+        },
+        {
+            topic: "Kelas IX - Sejarah (Masa Awal Kemerdekaan & Diplomasi)",
+            q: "Perjuangan mempertahankan kemerdekaan Indonesia pada periode 1945&ndash;1949 ditempuh melalui dua jalur yang saling melengkapi, yaitu ....",
+            opts: [
+                "Perjuangan fisik (bersenjata) dan perjuangan diplomasi di forum internasional",
+                "Kerja sama militer dengan pasukan sekutu untuk memulihkan kolonialisme",
+                "Pembubaran seluruh laskar rakyat dan badan keamanan rakyat sejak awal",
+                "Penyerahan kedaulatan kembali kepada pemerintah Hindia Belanda"
+            ],
+            ans: 0,
+            exp: "Bangsa Indonesia mengombinasikan perlawanan fisik/bersenjata di berbagai front (seperti Pertempuran Surabaya dan Agresi Militer) dengan diplomasi (seperti Perjanjian Linggarjati, Renville, Roem-Roijen, hingga KMB) untuk memperoleh pengakuan kedaulatan."
+        },
+        {
+            topic: "Kelas IX - Sejarah (Demokrasi & Dinamika Ketatanegaraan)",
+            q: "Dikeluarkannya Dekrit Presiden 5 Juli 1959 merupakan salah satu tonggak penting dalam sejarah ketatanegaraan Indonesia karena ....",
+            opts: [
+                "Membubarkan Konstituante, menyatakan tidak berlakunya UUDS 1950, dan memberlakukan kembali UUD 1945",
+                "Menetapkan berlakunya sistem pemerintahan parlementer multipartai secara permanen",
+                "Memindahkan pusat pemerintahan Republik Indonesia ke luar negeri",
+                "Membentuk lembaga legislatif bikameral pertama di Indonesia"
+            ],
+            ans: 0,
+            exp: "Dekrit Presiden 5 Juli 1959 dikeluarkan setelah Konstituante gagal merumuskan konstitusi baru, dengan tiga pokok keputusan utama: pembubaran Konstituante, berlakunya kembali UUD 1945, dan tidak berlakunya UUDS 1950."
+        },
+        {
+            topic: "Kelas IX - Sejarah (Orde Baru & Reformasi)",
+            q: "Lahirnya gerakan Reformasi pada akhir Mei 1998 di Indonesia dilatarbelakangi oleh berbagai krisis, antara lain ....",
+            opts: [
+                "Krisis moneter/ekonomi yang parah, tuntutan demokrasi dan keterbukaan politik, serta penegakan hukum dan pemberantasan KKN",
+                "Kemenangan telak dalam perang melawan negara tetangga",
+                "Surplus anggaran negara yang sangat besar tanpa utang luar negeri",
+                "Penghapusan pemilu secara permanen"
+            ],
+            ans: 0,
+            exp: "Krisis ekonomi Asia 1997&ndash;1998 yang berdampak pada melonjaknya harga kebutuhan dan pengangguran memicu tuntutan reformasi politik, ekonomi, dan hukum, termasuk pembatasan masa jabatan presiden dan kebebasan berpendapat."
+        },
+        {
+            topic: "Kelas IX - Literasi Ekonomi & Keuangan Digital",
+            q: "Dalam transaksi keuangan digital sehari-hari, risiko keamanan siber yang perlu diwaspadai pengguna adalah ....",
+            opts: [
+                "Membagikan kode OTP, PIN, atau kata sandi kepada pihak yang mengaku berasal dari bank/aplikasi",
+                "Mengaktifkan autentikasi dua faktor (2FA) pada akun keuangan",
+                "Memeriksa nama penerima dan nominal transaksi sebelum menekan konfirmasi",
+                "Menggunakan jaringan internet pribadi yang aman saat bertransaksi"
+            ],
+            ans: 0,
+            exp: "Kode OTP, PIN, dan kata sandi bersifat rahasia; menyerahkannya kepada pihak lain (seperti modus <i>phishing</i> atau rekayasa sosial) membuka celah pengambilalihan akun dan kerugian finansial."
+        }
+    ];
+
+    const MAX_WARNINGS = 3; // 3 kali peringatan; pelanggaran ke-4 langsung tutup & selesaikan
+    let participant = { nama: "", kelas: "", noPeserta: "" };
+    let examStarted = false;
+    let currentIdx = 0;
+    let userAnswers = new Array(questions.length).fill(null);
+    let raguFlags = new Array(questions.length).fill(false);
+    let isSubmitted = false;
+    let timeLeft = 90 * 60;
+    let violations = 0;
+    let lastViolationTime = 0;
+    let timerInterval = null;
+
+    const modalEl = document.getElementById('violationModal');
+    const modalTitleEl = document.getElementById('modalTitle');
+    const modalMessageEl = document.getElementById('modalMessage');
+    const violationBadgeEl = document.getElementById('violationBadge');
+
+    function updateViolationBadge() {
+        if (violations <= MAX_WARNINGS) {
+            violationBadgeEl.innerText = 'Pelanggaran: ' + violations + ' / ' + MAX_WARNINGS + ' Peringatan';
+        } else {
+            violationBadgeEl.innerText = 'Pelanggaran: 4 / 3 (Ujian Ditutup)';
+        }
+    }
+
+    function showViolationModal(title, message, isFinal) {
+        modalTitleEl.innerText = title;
+        modalMessageEl.innerHTML = message;
+        document.getElementById('btnCloseModal').style.display = isFinal ? 'none' : 'inline-block';
+        modalEl.classList.add('show');
+    }
+
+    document.getElementById('btnCloseModal').addEventListener('click', function() {
+        modalEl.classList.remove('show');
+    });
+
+    function recordViolation(reasonText) {
+        if (!examStarted || isSubmitted) return;
+
+        const now = Date.now();
+        if (now - lastViolationTime < 600) return;
+        lastViolationTime = now;
+
+        violations++;
+        updateViolationBadge();
+
+        if (violations <= MAX_WARNINGS) {
+            const sisa = MAX_WARNINGS - violations;
+            const sisaMsg = sisa > 0
+                ? 'Sisa kesempatan peringatan: <strong>' + sisa + ' kali lagi</strong>. Jika terjadi pelanggaran ke-4, ujian akan langsung ditutup dan diselesaikan otomatis.'
+                : 'Ini adalah <strong>peringatan terakhir (ke-3)</strong>. Jika Anda melakukan pelanggaran sekali lagi (ke-4), ujian akan langsung ditutup dan dikumpulkan otomatis!';
+
+            showViolationModal(
+                'Peringatan Ke-' + violations + ' dari ' + MAX_WARNINGS,
+                'Sistem mendeteksi aktivitas <strong>' + reasonText + '</strong>.<br><br>' + sisaMsg,
+                false
+            );
+        } else {
+            submitExam(true, true, reasonText);
+        }
+    }
+
+    document.addEventListener('visibilitychange', function() {
+        if (document.hidden && examStarted && !isSubmitted) {
+            recordViolation('berpindah tab, menutup tab/jendela, atau meminimalkan browser');
+        }
+    });
+
+    window.addEventListener('blur', function() {
+        if (examStarted && !isSubmitted) {
+            recordViolation('meninggalkan halaman ujian atau membuka aplikasi/jendela lain');
+        }
+    });
+
+    window.addEventListener('beforeunload', function(e) {
+        if (examStarted && !isSubmitted) {
+            e.preventDefault();
+            e.returnValue = 'Ujian masih berlangsung. Menutup atau memuat ulang halaman dapat tercatat sebagai pelanggaran.';
+            return e.returnValue;
+        }
+    });
+
+    function startTimer() {
+        if (timerInterval) clearInterval(timerInterval);
+        const timerEl = document.getElementById('timer');
+        timerInterval = setInterval(function() {
+            if (isSubmitted) { clearInterval(timerInterval); return; }
+            timeLeft--;
+            if (timeLeft <= 0) {
+                clearInterval(timerInterval);
+                submitExam(true, false, '');
+                return;
+            }
+            const h = String(Math.floor(timeLeft / 3600)).padStart(2, '0');
+            const m = String(Math.floor((timeLeft % 3600) / 60)).padStart(2, '0');
+            const s = String(timeLeft % 60).padStart(2, '0');
+            timerEl.innerText = h + ':' + m + ':' + s;
+        }, 1000);
+    }
+
+    document.getElementById('btnStartExam').addEventListener('click', function() {
+        const nama = document.getElementById('inputNama').value.trim();
+        const kelas = document.getElementById('inputKelas').value.trim();
+        const noPeserta = document.getElementById('inputNoPeserta').value.trim();
+        const errEl = document.getElementById('loginError');
+
+        if (!nama || !kelas || !noPeserta) {
+            errEl.style.display = 'block';
+            return;
+        }
+
+        errEl.style.display = 'none';
+        participant = { nama: nama, kelas: kelas, noPeserta: noPeserta };
+
+        document.getElementById('dispNama').innerText = nama;
+        document.getElementById('dispKelas').innerText = kelas;
+        document.getElementById('dispNoPeserta').innerText = noPeserta;
+
+        document.getElementById('loginWrapper').style.display = 'none';
+        document.getElementById('examWrapper').style.display = 'block';
+        document.getElementById('examHeaderControls').style.display = 'flex';
+
+        if (!examStarted) {
+            examStarted = true;
+            updateViolationBadge();
+            loadQuestion(0);
+            startTimer();
+        }
+    });
+
+    document.getElementById('btnChangeIdentity').addEventListener('click', function() {
+        if (isSubmitted) return;
+        document.getElementById('inputNama').value = participant.nama;
+        document.getElementById('inputKelas').value = participant.kelas;
+        document.getElementById('inputNoPeserta').value = participant.noPeserta;
+        document.getElementById('loginWrapper').style.display = 'block';
+        document.getElementById('examWrapper').style.display = 'none';
+    });
+
+    function renderNav() {
+        const navGrid = document.getElementById('navGrid');
+        navGrid.innerHTML = '';
+        questions.forEach(function(_, idx) {
+            const btn = document.createElement('button');
+            btn.type = 'button';
+            btn.className = 'nav-btn';
+            btn.innerText = idx + 1;
+            if (idx === currentIdx) btn.classList.add('active');
+            
+            if (isSubmitted) {
+                if (userAnswers[idx] === questions[idx].ans) {
+                    btn.classList.add('answered');
+                } else {
+                    btn.classList.add('review-wrong');
+                }
+            } else {
+                if (raguFlags[idx]) btn.classList.add('ragu');
+                else if (userAnswers[idx] !== null) btn.classList.add('answered');
+            }
+            
+            btn.addEventListener('click', function() { loadQuestion(idx); });
+            navGrid.appendChild(btn);
+        });
+    }
+
+    function loadQuestion(idx) {
+        currentIdx = idx;
+        const q = questions[idx];
+        document.getElementById('qNumber').innerText = 'Soal No. ' + (idx + 1);
+        document.getElementById('qTopic').innerText = q.topic;
+        document.getElementById('qText').innerHTML = q.q;
+
+        const optsContainer = document.getElementById('optionsContainer');
+        optsContainer.innerHTML = '';
+        const letters = ['A', 'B', 'C', 'D'];
+
+        q.opts.forEach(function(opt, i) {
+            const div = document.createElement('div');
+            div.className = 'option-item';
+            
+            if (isSubmitted) {
+                if (i === q.ans) div.classList.add('correct-ans');
+                else if (userAnswers[idx] === i) div.classList.add('wrong-ans');
+            } else {
+                if (userAnswers[idx] === i) div.classList.add('selected');
+                div.addEventListener('click', function() {
+                    userAnswers[currentIdx] = i;
+                    loadQuestion(currentIdx);
+                });
+            }
+
+            div.innerHTML = '<span class="opt-letter">' + letters[i] + '</span> <span>' + opt + '</span>';
+            optsContainer.appendChild(div);
+        });
+
+        const expBox = document.getElementById('explanationBox');
+        if (isSubmitted) {
+            expBox.style.display = 'block';
+            document.getElementById('explanationText').innerHTML = q.exp;
+        } else {
+            expBox.style.display = 'none';
+        }
+
+        document.getElementById('btnPrev').disabled = idx === 0;
+        document.getElementById('btnNext').disabled = idx === questions.length - 1;
+        document.getElementById('btnRagu').style.display = isSubmitted ? 'none' : 'inline-block';
+        renderNav();
+    }
+
+    document.getElementById('btnPrev').addEventListener('click', function() {
+        if (currentIdx > 0) loadQuestion(currentIdx - 1);
+    });
+
+    document.getElementById('btnNext').addEventListener('click', function() {
+        if (currentIdx < questions.length - 1) loadQuestion(currentIdx + 1);
+    });
+
+    document.getElementById('btnRagu').addEventListener('click', function() {
+        if (!isSubmitted) {
+            raguFlags[currentIdx] = !raguFlags[currentIdx];
+            renderNav();
+        }
+    });
+
+    function submitExam(auto, byViolation, lastReason) {
+        if (isSubmitted) return;
+
+        if (!auto && !byViolation) {
+            const unanswered = userAnswers.filter(function(a) { return a === null; }).length;
+            const confirmMsg = unanswered > 0 
+                ? 'Masih ada ' + unanswered + ' soal belum dijawab. Yakin ingin mengumpulkan?'
+                : 'Apakah Anda yakin ingin mengakhiri ujian dan melihat hasil?';
+            if (!confirm(confirmMsg)) return;
+        }
+
+        isSubmitted = true;
+        if (timerInterval) clearInterval(timerInterval);
+        document.getElementById('btnSubmit').style.display = 'none';
+        document.getElementById('btnChangeIdentity').style.display = 'none';
+        
+        let correct = 0, wrong = 0, empty = 0;
+        questions.forEach(function(q, idx) {
+            if (userAnswers[idx] === null) empty++;
+            else if (userAnswers[idx] === q.ans) correct++;
+            else wrong++;
+        });
+
+        const score = correct * 4;
+        const maxScore = questions.length * 4;
+
+        document.getElementById('resultIdentity').innerHTML =
+            '<strong>Nama:</strong> ' + participant.nama +
+            ' &nbsp;|&nbsp; <strong>Kelas:</strong> ' + participant.kelas +
+            ' &nbsp;|&nbsp; <strong>No. Peserta:</strong> ' + participant.noPeserta;
+
+        const banner = document.getElementById('resultBanner');
+        banner.style.display = 'block';
+
+        if (byViolation) {
+            banner.classList.add('forced');
+            document.getElementById('resultTitle').innerText = 'Ujian Ditutup Otomatis (Pelanggaran Ke-4)';
+            showViolationModal(
+                'Ujian Dihentikan & Diselesaikan',
+                'Anda telah melewati batas 3 kali peringatan setelah terdeteksi <strong>' + (lastReason || 'melakukan pelanggaran') + '</strong>.<br><br>Sesi ujian resmi ditutup dan jawaban peserta <strong>' + participant.nama + '</strong> (' + participant.noPeserta + ') telah dikumpulkan otomatis.',
+                true
+            );
+        } else {
+            banner.classList.remove('forced');
+            document.getElementById('resultTitle').innerText = auto ? 'Waktu Habis — Ujian Selesai' : 'Hasil Simulasi KOSIMA 2026';
+        }
+
+        document.getElementById('scoreDisplay').innerText = 'Skor: ' + score + ' / ' + maxScore;
+        document.getElementById('statDisplay').innerText = 'Benar: ' + correct + ' (+4) | Salah: ' + wrong + ' (0) | Kosong: ' + empty + ' (0)';
+
+        loadQuestion(0);
+    }
+
+    document.getElementById('btnSubmit').addEventListener('click', function() { submitExam(false, false, ''); });
+});
+</script>
+</body>
+</html>
